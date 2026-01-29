@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: customer
+  cloud:
+    config:
+      failFast: false
+      uri: http://localhost:8888

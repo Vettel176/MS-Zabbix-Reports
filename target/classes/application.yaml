@@ -1,0 +1,33 @@
+server:
+  port: 3101 # HTTP port
+
+# Spring properties
+spring:
+  application:
+    name: customer
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+  #data:
+  #  jpa.repositories.enabled: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: admin
+    driverClassName: org.postgresql.Driver
+
+logging:
+  file:
+    name: logs/${spring.application.name}.log
+  level:
+    com.netflix.discovery: 'OFF'
+    org.springframework.cloud: 'INFO'
+    org.springframework.web: 'INFO'
+    com.zabbix.reports: 'DEBUG'
+
+# Discovery Server Access
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
